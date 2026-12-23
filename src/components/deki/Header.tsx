@@ -27,42 +27,50 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-[250ms] ${
-        solid ? "border-line bg-bone/85 backdrop-blur-md" : "border-transparent bg-transparent"
-      }`}
-    >
-      <div className="container-deki flex h-16 items-center justify-between md:h-20">
-        <a href="#top" className="flex min-h-11 items-center" aria-label="DEKI — início">
-          <img src={logo} alt="DEKI Móveis Clínicos" width={1376} height={768} className="h-12 w-auto object-contain md:h-16" />
-        </a>
-        <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="link-underline py-3 text-sm text-slate hover:text-graphite">
-              {n.label}
-            </a>
-          ))}
-          <a href={WHATSAPP_URL()} target="_blank" rel="noopener" className="btn btn-primary min-h-11 px-5 text-sm">
-            WhatsApp
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-[250ms] ${
+          solid ? "border-line bg-bone/85 backdrop-blur-md" : "border-transparent bg-transparent"
+        }`}
+      >
+        <div className="container-deki flex h-16 items-center justify-between md:h-20">
+          <a href="#top" className="flex min-h-11 items-center" aria-label="DEKI — início">
+            <img src={logo} alt="DEKI Móveis Clínicos" width={1376} height={768} className="h-12 w-auto object-contain md:h-16" />
           </a>
-        </nav>
-        <button
-          type="button"
-          className="grid h-11 w-11 place-items-center lg:hidden"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
+          <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="link-underline py-3 text-sm text-slate hover:text-graphite">
+                {n.label}
+              </a>
+            ))}
+            <a href={WHATSAPP_URL()} target="_blank" rel="noopener" className="btn btn-primary min-h-11 px-5 text-sm">
+              WhatsApp
+            </a>
+          </nav>
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center lg:hidden"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </header>
 
+      {/*
+        Keep the mobile overlay outside <header>: when the header is scrolled it uses
+        backdrop-filter, which becomes the containing block for fixed-position
+        descendants and would shrink this panel to the header's own height.
+      */}
       <div
-        className={`fixed inset-0 top-16 bg-bone transition-[opacity,transform] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+        aria-hidden={!open}
+        className={`fixed inset-0 top-16 z-40 bg-bone transition-[opacity,transform] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] md:top-20 lg:hidden ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
-        <nav aria-label="Menu móvel" className="container-deki flex flex-col pt-8">
+        <nav aria-label="Menu móvel" className="container-deki flex h-full flex-col overflow-y-auto pb-8 pt-8">
           {NAV.map((n) => (
             <a
               key={n.href}
@@ -78,6 +86,6 @@ export function Header() {
           </a>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
